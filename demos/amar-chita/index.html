@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АМАР — Кафе бурятской кухни в Чите · Буузы ручной лепки</title>
+  <meta name="description" content="Современное кафе бурятской кухни в Чите: сочные буузы с 33 защипами, наваристый бухлёр, хрустящие хушууры, боовы с урмэ и доставка за 45 минут.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <div class="stamp-cursor" id="stampCursor" aria-hidden="true">
+    <span class="stamp-dot"></span>
+    <span class="stamp-label" id="stampLabel"></span>
+  </div>
+
+  <!-- Warm Editorial Bistro Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#hero" class="brand-mark" data-cursor="magnetic">
+        <span class="ulzy-dot" aria-hidden="true">❖</span>
+        <span class="brand-name">АМАР</span>
+        <span class="brand-city">ЧИТА · ЛЕНИНА, 94</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Навигация">
+        <a href="#menu" class="nav-link" data-section="menu" data-cursor="magnetic">Меню</a>
+        <a href="#tradition" class="nav-link" data-section="tradition" data-cursor="magnetic">33 защипа</a>
+        <a href="#delivery" class="nav-link" data-section="delivery" data-cursor="magnetic">Доставка</a>
+        <a href="#ulzy-footer" class="nav-link" data-section="ulzy-footer" data-cursor="magnetic">Улзы и адрес</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-outline-warm" id="openReserveBtn" data-cursor="magnetic">Столик</button>
+        <button type="button" class="btn-terracotta" id="openCartBtn" data-cursor="magnetic">
+          <span>Заказ</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button type="button" class="menu-toggle" id="openMobBtn" aria-label="Меню">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-curtain">
+    <!-- 01. HERO — STEAMING BUUZY & CHITA WARMTH -->
+    <section class="hero" id="hero">
+      <div class="hero-media" data-parallax-speed="-0.15">
+        <img
+          src="./assets/images/hero-amar.jpg"
+          alt="Горячие бурятские буузы ручной лепки на пару в кафе АМАР в Чите"
+          width="1400"
+          height="933"
+          fetchpriority="high"
+          decoding="async"
+        >
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy" data-parallax-speed="0.06">
+          <p class="eyebrow">
+            <span class="gold-sym" aria-hidden="true">❖</span>
+            АМАР МЭНДЭ! · БУРЯТСКАЯ КУХНЯ В СЕРДЦЕ ЧИТЫ
+          </p>
+          <h1 class="hero-title">
+            СОЧНЫЕ БУУЗЫ<br>
+            И <em>ТЕПЛО</em> СТЕПИ
+          </h1>
+          <p class="hero-lead">
+            Лепим вручную с семи утра из парной забайкальской говядины, варим наваристый бухлёр
+            на кости 6 часов и подаём горячий зутраан сай с хрустящими боовами и таёжной брусникой.
+          </p>
+          <div class="hero-cta">
+            <a href="#menu" class="btn-terracotta btn-lg" data-cursor="magnetic">Открыть меню ↓</a>
+            <button type="button" class="btn-outline-light btn-lg" id="heroReserveBtn" data-cursor="magnetic">
+              Забронировать стол
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-card" data-parallax-speed="0.16" aria-label="Информация о кафе в Чите">
+          <div class="hero-card-head">
+            <span class="mono-gold">Г. ЧИТА · ЦЕНТР</span>
+            <span class="mono-live">ОТКРЫТО ДО 22:00</span>
+          </div>
+          <dl class="hero-specs">
+            <div><dt>Адрес</dt><dd>ул. Ленина, 94</dd></div>
+            <div><dt>Доставка по Чите</dt><dd>от 45 минут</dd></div>
+            <div><dt>Лепка</dt><dd>33 защипа вручную</dd></div>
+          </dl>
+          <a href="#menu" class="hero-card-link" data-cursor="magnetic">Заказать горячие буузы →</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 02. WARM QUOTE RIBBON & OVERLAP TRANSITION -->
+    <section class="welcome-strip" aria-label="Философия кухни">
+      <div class="container welcome-grid reveal-up">
+        <div>
+          <p class="section-index">01 / ГОСТЕПРИИМСТВО ЗАБАЙКАЛЬЯ</p>
+          <h2 class="welcome-quote">
+            Бууза повторяет форму <em>юрты</em>: тонкое тесто, 33 ровных защипа и горячий ароматный бульон внутри.
+          </h2>
+        </div>
+        <div class="welcome-stats">
+          <div><strong>33</strong><span>защипа на каждой буузе</span></div>
+          <div><strong>6 ч</strong><span>томится бульон для бухлёра</span></div>
+          <div><strong>100%</strong><span>фермерское мясо Забайкалья</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. AUTHENTIC BURYAT MENU WITH FILTERS & DELIVERY CART -->
+    <section class="menu-section" id="menu" aria-labelledby="menuTitle">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <p class="section-index">02 / НАШЕ МЕНЮ</p>
+            <h2 id="menuTitle" class="section-title">С ПАРУ И СО СКОВОРОДЫ</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Категории меню">
+            <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="all" data-cursor="magnetic">Всё меню (8)</button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="buuzy" data-cursor="magnetic">Буузы (3)</button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="soups" data-cursor="magnetic">Супы (2)</button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="hot" data-cursor="magnetic">Горячее (2)</button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="sweet" data-cursor="magnetic">Чай и боовы</button>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- 04. CRAFT TRADITION (DARK CAST-IRON WALNUT PARALLAX SECTION) -->
+    <section class="tradition-section" id="tradition" aria-labelledby="tradTitle">
+      <div class="seam-top" aria-hidden="true"></div>
+      <div class="trad-bg" data-parallax-speed="-0.14" aria-hidden="true">
+        <img src="./assets/images/dish-buuzy.jpg" alt="" width="1400" height="933" loading="lazy" decoding="async">
+        <div class="trad-vignette"></div>
+      </div>
+      <div class="trad-ghost" id="tradGhost" aria-hidden="true">АМАР МЭНДЭ · БУУЗЫ · ЧИТА · УЛЗЫ ·</div>
+
+      <div class="container trad-inner">
+        <div class="trad-header reveal-up">
+          <p class="section-index section-index--gold">03 / СЕКРЕТ ВКУСА</p>
+          <h2 id="tradTitle" class="section-title section-title--light">КАК МЫ ГОТОВИМ В «АМАРЕ»</h2>
+          <p class="trad-lead">Никакой заморозки недельной давности. Каждая партия фарша рубится с утра, а буузы встают на пар ровно в момент вашего заказа.</p>
+        </div>
+
+        <div class="trad-cards">
+          <article class="trad-card reveal-up">
+            <span class="mono-gold">01 / РУБЛЕНОЕ МЯСО</span>
+            <h3>Говядина и дикий мангир</h3>
+            <p>Берём отборную степную говядину из хозяйств Агинского округа, рубим вручную и добавляем ароматный дикий лук мангир и чёрный перец.</p>
+          </article>
+          <article class="trad-card reveal-up">
+            <span class="mono-gold">02 / ТОМЛЕНИЕ НА КОСТИ</span>
+            <h3>Честный бухлёр и шулэн</h3>
+            <p>Прозрачный золотистый бульон томится на медленном огне 6 часов с травами, а домашнюю яичную лапшу для шулэна мы режем тонкой соломкой на кухне.</p>
+          </article>
+          <article class="trad-card reveal-up">
+            <span class="mono-gold">03 / ЗЕЛЁНЫЙ ЧАЙ И УРМЭ</span>
+            <h3>Завершение с теплом</h3>
+            <p>Завариваем традиционный плиточный чай с молоком, сливочным маслом и щепоткой соли — и подаём тёплые боовы с густыми сливками урмэ и брусникой.</p>
+          </article>
+        </div>
+      </div>
+      <div class="seam-bottom" aria-hidden="true"></div>
+    </section>
+
+    <!-- 05. CHITA DELIVERY & TABLE ATMOSPHERE -->
+    <section class="delivery-section" id="delivery" aria-labelledby="delivTitle">
+      <div class="container delivery-grid reveal-up">
+        <div>
+          <p class="section-index">04 / ДОСТАВКА ПО ЧИТЕ И ЗАЛ</p>
+          <h2 id="delivTitle" class="section-title">ПРИВЕЗЁМ ГОРЯЧИМИ В ТЕРМОКОРОБЕ ЗА 45 МИНУТ</h2>
+          <p class="body-muted">
+            Доставляем по Центральному, Ингодинскому, Железнодорожному и Черновскому районам Читы.
+            При заказе от 1 200 ₽ — доставка бесплатно, а в зале на Ленина, 94 всегда ждёт уютный стол для семьи или обеда с коллегами.
+          </p>
+          <div class="deliv-pills">
+            <span>Бесплатно от 1 200 ₽</span>
+            <span>Самовывоз −10%</span>
+            <span>Наборы для компаний от 20 бууз</span>
+          </div>
+        </div>
+        <div class="deliv-card">
+          <img src="./assets/images/dish-tea-boovy.jpg" alt="Традиционное бурятское чаепитие с боовами и выпечкой" width="1200" height="800" loading="lazy" decoding="async">
+        </div>
+      </div>
+
+      <div class="container hem-cue" aria-hidden="true">
+        <span></span>
+        <em class="mono-label">↓ ОРНАМЕНТ УЛЗЫ И ДОБРОЕ ПОЖЕЛАНИЕ СТЕПИ ↓</em>
+        <span></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- 06. UNIQUE FOOTER — BURYAT ULZY ETERNAL KNOT & STEPPE BLESSING FOOTER -->
+  <footer class="ulzy-footer" id="ulzy-footer" aria-label="Контакты кафе АМАР в Чите и пожелание степи">
+    <!-- Decorative Traditional Ulzy Geometric Border -->
+    <div class="ulzy-border" aria-hidden="true">
+      <svg viewBox="0 0 1200 28" preserveAspectRatio="none">
+        <pattern id="ulzyPat" width="60" height="28" patternUnits="userSpaceOnUse">
+          <path d="M0 14 H14 V6 H26 V22 H34 V6 H46 V14 H60 M18 14 H42" fill="none" stroke="currentColor" stroke-width="1.6" />
+        </pattern>
+        <rect width="1200" height="28" fill="url(#ulzyPat)" />
+      </svg>
+    </div>
+
+    <div class="container ulzy-inner">
+      <div class="ulzy-cols">
+        <!-- Interactive Buryat Yurool (Steppe Blessing) -->
+        <div class="ulzy-col">
+          <p class="mono-gold">ЮРООЛ · ДОБРОЕ ПОЖЕЛАНИЕ К ЧАЮ</p>
+          <blockquote class="blessing-box" id="blessingText">
+            «Пусть дорога будет белой (Сагаан харгы!), а за столом всегда собираются близкие и радостные вести.»
+          </blockquote>
+          <button type="button" class="btn-outline-gold" id="nextBlessingBtn" data-cursor="magnetic">
+            ❖ Вытянуть ещё пожелание
+          </button>
+        </div>
+
+        <div class="ulzy-col">
+          <p class="mono-gold">КАФЕ В ЧИТЕ</p>
+          <p class="ulzy-addr">г. Чита, ул. Ленина, 94<br>Ежедневно с 10:00 до 22:00</p>
+          <div class="ulzy-links">
+            <a href="#menu" data-cursor="magnetic">Меню бууз</a>
+            <a href="#tradition" data-cursor="magnetic">О кухне</a>
+            <a href="tel:+73022554494" data-cursor="magnetic">+7 (3022) 55-44-94</a>
+            <button type="button" class="ulzy-text-btn" id="footerReserveBtn" data-cursor="magnetic">Бронь столика →</button>
+          </div>
+        </div>
+
+        <div class="ulzy-col">
+          <p class="mono-gold">НАБОР НА КОМПАНИЮ / ПРЕДЗАКАЗ</p>
+          <p class="ulzy-small">Готовите семейный ужин или Сагаалган? Оставьте номер — подготовим горячие буузы к точному часу.</p>
+          <form class="ulzy-form" id="footerOrderForm" novalidate>
+            <label for="uPhone" class="sr-only">Телефон</label>
+            <input id="uPhone" type="tel" placeholder="+7 (914) ___-__-__" required>
+            <button type="submit" class="btn-terracotta" data-cursor="magnetic">Позвонить мне</button>
+          </form>
+          <p class="ulzy-fb" id="uFeedback" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="ulzy-wordmark" aria-hidden="true">АМАР · ЧИТА</div>
+
+      <div class="ulzy-bottom">
+        <span class="mono-label">© 2026 КАФЕ «АМАР» · БУРЯТСКАЯ КУХНЯ · ЧИТА</span>
+        <a href="#hero" class="back-top" data-cursor="magnetic">НАВЕРХ ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DELIVERY CART DRAWER -->
+  <dialog class="modal-dialog modal-drawer" id="cartDialog" closedby="any" aria-labelledby="cartTitle">
+    <div class="drawer-shell">
+      <div class="modal-head">
+        <div>
+          <p class="mono-gold">ДОСТАВКА ПО ЧИТЕ · 45 МИН</p>
+          <h2 id="cartTitle" class="modal-title">ВАШ ЗАКАЗ</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть">✕</button>
+      </div>
+      <div class="cart-list" id="cartList"></div>
+      <div class="cart-foot">
+        <div class="cart-total">
+          <span class="mono-label">ИТОГО</span>
+          <strong id="cartTotal">0 ₽</strong>
+        </div>
+        <button type="button" class="btn-terracotta btn-full" id="submitOrderBtn">Оформить доставку</button>
+        <p class="ulzy-fb" id="cartMsg" aria-live="polite"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- TABLE RESERVATION MODAL -->
+  <dialog class="modal-dialog modal-narrow" id="reserveDialog" closedby="any" aria-labelledby="resTitle">
+    <div class="modal-shell modal-pad">
+      <div class="modal-head">
+        <div>
+          <p class="mono-gold">УЛ. ЛЕНИНА, 94 · ЧИТА</p>
+          <h2 id="resTitle" class="modal-title">ЗАБРОНИРОВАТЬ СТОЛИК</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть">✕</button>
+      </div>
+      <form class="res-form" id="reserveForm" novalidate>
+        <label><span>Имя</span><input type="text" id="rName" placeholder="Баир / Елена" required></label>
+        <label><span>Телефон</span><input type="tel" id="rPhone" placeholder="+7 (914) 000-00-00" required></label>
+        <label><span>Гостей и время</span><input type="text" id="rDetail" placeholder="4 гостя, сегодня в 19:00"></label>
+        <button type="submit" class="btn-terracotta btn-full">Подтвердить бронь</button>
+        <p class="ulzy-fb" id="resFeedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- MOBILE NAV -->
+  <dialog class="modal-dialog modal-drawer" id="mobDialog" closedby="any" aria-labelledby="mobTitle">
+    <div class="drawer-shell">
+      <div class="modal-head">
+        <h2 id="mobTitle" class="modal-title">АМАР · ЧИТА</h2>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть">✕</button>
+      </div>
+      <nav class="mob-links">
+        <a href="#menu" data-mob-link>01 / Меню</a>
+        <a href="#tradition" data-mob-link>02 / Секрет 33 защипов</a>
+        <a href="#delivery" data-mob-link>03 / Доставка по Чите</a>
+        <a href="#ulzy-footer" data-mob-link>04 / Адрес и пожелание</a>
+      </nav>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./script.js" defer></script>
+</body>
+</html>

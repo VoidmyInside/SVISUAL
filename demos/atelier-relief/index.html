@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АТЕЛЬЕ РЕЛЬЕФ — Авторские барельефы, панно и скульптура для интерьеров</title>
+  <meta name="description" content="Создание интерьерных барельефов, объёмных гипсовых панно и каменной скульптуры на заказ для архитекторов и частных резиденций.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <div class="gallery-cursor" id="galleryCursor" aria-hidden="true">
+    <span class="gc-dot"></span>
+    <span class="gc-label" id="gcLabel"></span>
+  </div>
+
+  <!-- Quiet Luxury Museum Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#hero" class="brand-mark" data-cursor="magnetic">
+        <span class="brand-name">АТЕЛЬЕ РЕЛЬЕФ</span>
+        <span class="brand-tag">EST. 2019</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Навигация">
+        <a href="#works" class="nav-link" data-section="works" data-cursor="magnetic">Работы</a>
+        <a href="#light-study" class="nav-link" data-section="light-study" data-cursor="magnetic">Свет и тень</a>
+        <a href="#atelier" class="nav-link" data-section="atelier" data-cursor="magnetic">Мастерская</a>
+        <a href="#plaque-footer" class="nav-link" data-section="plaque-footer" data-cursor="magnetic">Материалы</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-bronze" id="openCommissionBtn" data-cursor="magnetic">
+          Заказать эскиз
+        </button>
+        <button type="button" class="menu-toggle" id="openMobBtn" aria-label="Меню">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-curtain">
+    <!-- 01. HERO — QUIET LUXURY ARCHITECTURAL RELIEF -->
+    <section class="hero" id="hero">
+      <div class="hero-media" data-parallax-speed="-0.15">
+        <img
+          src="./assets/images/hero-relief.jpg"
+          alt="Минималистичная гостиная с авторским гипсовым барельефом и мягким боковым светом"
+          width="1400"
+          height="933"
+          fetchpriority="high"
+          decoding="async"
+        >
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy" data-parallax-speed="0.06">
+          <p class="eyebrow">СКУЛЬПТУРНАЯ ПЛАСТИКА · ДЛЯ АРХИТЕКТОРОВ И ЧАСТНЫХ ИНТЕРЬЕРОВ</p>
+          <h1 class="hero-title">
+            СТЕНА, КОТОРАЯ<br>
+            ГОВОРИТ <em>СВЕТОМ</em>
+          </h1>
+          <p class="hero-lead">
+            Создаём монументальные барельефы, модульные гипсовые панно и свободностоящую
+            скульптуру из травертина, гипса и литой бронзы. Каждая работа лепится вручную в единственном экземпляре.
+          </p>
+          <div class="hero-cta">
+            <a href="#works" class="btn-bronze btn-lg" data-cursor="magnetic">Смотреть коллекцию ↓</a>
+            <a href="#light-study" class="btn-outline-light btn-lg" data-cursor="magnetic">Тест бокового света</a>
+          </div>
+        </div>
+
+        <aside class="plaque-hero-card" data-parallax-speed="0.16" aria-label="Справка мастерской">
+          <div class="plaque-head">
+            <span class="mono-bronze">ATELIER ARCHIVE</span>
+            <span class="mono-label">ИНДИВИДУАЛЬНЫЙ ЗАКАЗ</span>
+          </div>
+          <dl class="plaque-specs">
+            <div><dt>Материалы</dt><dd>Гипс · Травертин · Бронза</dd></div>
+            <div><dt>Масштаб</dt><dd>от 80 см до 12 метров</dd></div>
+            <div><dt>География</dt><dd>Выезд и доставка по РФ</dd></div>
+          </dl>
+          <button type="button" class="plaque-link" id="heroCommissionBtn" data-cursor="magnetic">
+            Обсудить проект с мастером →
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 02. EDITORIAL MANIFESTO STRIP -->
+    <section class="intro-strip" aria-label="Подход к объёму">
+      <div class="container intro-grid reveal-up">
+        <div>
+          <p class="section-index">01 / АРХИТЕКТУРА ОБЪЁМА</p>
+          <h2 class="intro-quote">
+            Барельеф оживает трижды в день — в холодном <em>утреннем</em> луче, полуденном рассеянии и тёплой вечерней подсветке.
+          </h2>
+        </div>
+        <p class="body-muted">
+          Мы работаем в связке с дизайнерами интерьеров и частными заказчиками: от пробного фрагмента 50×50 см
+          под ваш свет и оттенок стен до монтажа крупноформатных панелей или прямой скульптурной лепки на объекте.
+        </p>
+      </div>
+    </section>
+
+    <!-- 03. FILTERABLE WORKS GALLERY -->
+    <section class="works-section" id="works" aria-labelledby="worksTitle">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <p class="section-index">02 / ИЗБРАННЫЕ РАБОТЫ</p>
+            <h2 id="worksTitle" class="section-title">БАРЕЛЬЕФЫ, ПАННО И СКУЛЬПТУРА</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Фильтр направлений">
+            <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="all" data-cursor="magnetic">Все работы (6)</button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="basrelief" data-cursor="magnetic">Барельефы</button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="panno" data-cursor="magnetic">Панно</button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="sculpture" data-cursor="magnetic">Скульптуры</button>
+          </div>
+        </div>
+
+        <div class="works-grid" id="worksGrid"></div>
+      </div>
+    </section>
+
+    <!-- 04. INTERACTIVE RAKING LIGHT SIMULATOR (UNIQUE RELIEF EXPERIENCE) -->
+    <section class="light-section" id="light-study" aria-labelledby="lightTitle">
+      <div class="container">
+        <div class="light-layout reveal-up">
+          <div class="light-controls">
+            <p class="section-index">03 / ИНТЕРАКТИВНЫЙ ЭТЮД</p>
+            <h2 id="lightTitle" class="section-title">КАК СВЕТ МЕНЯЕТ РЕЛЬЕФ</h2>
+            <p class="body-muted">
+              Попробуйте подвигать ползунок угла освещения — посмотрите, как скользящий свет раскрывает глубину
+              вырезанных вручную линий, создавая живую графику теней в интерьере.
+            </p>
+
+            <div class="light-slider-box">
+              <div class="light-slider-head">
+                <label for="lightAngle" class="mono-label">УГОЛ ПОДСВЕТКИ</label>
+                <output id="lightReadout" class="mono-bronze">09:00 · УТРЕННИЙ СКОЛЬЗЯЩИЙ (22°)</output>
+              </div>
+              <input type="range" id="lightAngle" min="0" max="100" step="1" value="22">
+              <div class="light-presets">
+                <button type="button" class="preset-btn is-active" data-angle="18" data-cursor="magnetic">Утро</button>
+                <button type="button" class="preset-btn" data-angle="50" data-cursor="magnetic">Галерейный день</button>
+                <button type="button" class="preset-btn" data-angle="84" data-cursor="magnetic">Вечерний спот</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Sculptural Relief Stage reacting to light angle -->
+          <div class="light-stage" id="lightStage" style="--lx: 22%; --shadow-x: 16px; --shadow-y: 12px; --warmth: 0.25;">
+            <img src="./assets/images/art-basrelief.jpg" alt="Фрагмент гипсового барельефа под переменным углом освещения" width="1200" height="900" loading="lazy" decoding="async">
+            <div class="light-beam" aria-hidden="true"></div>
+            <div class="relief-carving-overlay" aria-hidden="true">
+              <div class="carved-arch"></div>
+              <div class="carved-disc"></div>
+            </div>
+            <span class="light-caption mono-label" id="lightCaption">ГЛУБИНА РЕЛЬЕФА 38 ММ · ГИПС / ИЗВЕСТНЯК</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. ATELIER CRAFT (DARK ESPRESSO PARALLAX) -->
+    <section class="atelier-section" id="atelier" aria-labelledby="atelierTitle">
+      <div class="seam-top" aria-hidden="true"></div>
+      <div class="atelier-bg" data-parallax-speed="-0.14" aria-hidden="true">
+        <img src="./assets/images/art-studio.jpg" alt="" width="1400" height="933" loading="lazy" decoding="async">
+        <div class="atelier-vignette"></div>
+      </div>
+      <div class="atelier-ghost" id="atelierGhost" aria-hidden="true">SCULPTURE · BAS-RELIEF · ATELIER ·</div>
+
+      <div class="container atelier-inner">
+        <div class="atelier-header reveal-up">
+          <p class="section-index section-index--light">04 / ПРОЦЕСС В МАСТЕРСКОЙ</p>
+          <h2 id="atelierTitle" class="section-title section-title--light">ОТ КАРАНДАШНОГО ЭСКИЗА ДО МОНТАЖА</h2>
+          <p class="atelier-lead">Мы интегрируемся на этапе дизайн-проекта, просчитываем скрытый свет и крепления, изготавливаем утверждённый образец-выкрас и привозим готовое произведение.</p>
+        </div>
+
+        <div class="atelier-steps">
+          <article class="atelier-card reveal-up">
+            <span class="mono-bronze">01 / ЭСКИЗ И 3D-СВЕТ</span>
+            <h3>Композиция под ваш интерьер</h3>
+            <p>Получаем чертежи или фото помещения, рисуем 2–3 эскизных концепции и моделируем тени от ваших реальных светильников.</p>
+          </article>
+          <article class="atelier-card reveal-up">
+            <span class="mono-bronze">02 / ЖИВОЙ ФРАГМЕНТ 50×50</span>
+            <h3>Тактильное утверждение</h3>
+            <p>Перед большой работой вылепливаем контрольный фрагмент в натуральной фактуре — вы прикладываете его к стене и проверяете тон.</p>
+          </article>
+          <article class="atelier-card reveal-up">
+            <span class="mono-bronze">03 / ЛЕПКА И МОНТАЖ</span>
+            <h3>На объекте или в модулях</h3>
+            <p>Крупные бесшовные барельефы лепим прямо на объекте за 4–10 дней, а модульные панно и скульптуры доставляем в деревянных кофрах по всей России.</p>
+          </article>
+        </div>
+      </div>
+      <div class="seam-bottom" aria-hidden="true"></div>
+    </section>
+
+    <div class="container hem-cue" aria-hidden="true">
+      <span></span>
+      <em class="mono-label">↓ МУЗЕЙНАЯ ТАБЛИЧКА И КАРТА МАТЕРИАЛОВ АТЕЛЬЕ РЕЛЬЕФ ↓</em>
+      <span></span>
+    </div>
+  </main>
+
+  <!-- 06. UNIQUE FOOTER — MUSEUM PLAQUE & TACTILE MATERIAL SWATCHES -->
+  <footer class="plaque-footer" id="plaque-footer" aria-label="Музейная табличка материалов и контакты АТЕЛЬЕ РЕЛЬЕФ">
+    <div class="container plaque-inner">
+      <div class="plaque-top-bar">
+        <span class="mono-bronze">MUSEUM PLAQUE · EXHIBITION &amp; COMMISSION ARCHIVE</span>
+        <span class="mono-label">ДЛЯ АРХИТЕКТОРОВ И ЧАСТНЫХ КОЛЛЕКЦИЙ</span>
+      </div>
+
+      <div class="plaque-cols">
+        <!-- Interactive Stone & Plaster Material Swatches -->
+        <div class="plaque-col">
+          <p class="mono-label">МАТЕРИАЛЫ МАСТЕРСКОЙ (НАЖМИТЕ)</p>
+          <div class="mat-swatches" role="group" aria-label="Выбор материала">
+            <button type="button" class="mat-btn is-active" data-mat="АРХИТЕКТУРНЫЙ ГИПС — Бархатистая матовая поверхность, глубина рельефа до 90 мм, идеальная детализация тончайших линий." data-cursor="magnetic">Гипс</button>
+            <button type="button" class="mat-btn" data-mat="НАТУРАЛЬНЫЙ ТРАВЕРТИН — Живая пористая каменная фактура тёплого песочного оттенка, устойчив к влажности и времени." data-cursor="magnetic">Травертин</button>
+            <button type="button" class="mat-btn" data-mat="МИКРОЦЕМЕНТ И ИЗВЕСТЬ — Монолитная тактильная прочность для входных групп, SPA-зон, каминов и лобби." data-cursor="magnetic">Микроцемент</button>
+            <button type="button" class="mat-btn" data-mat="ЛИТАЯ БРОНЗА И ПАТИНА — Акцентные вставки и свободностоящие скульптуры с благородным тёплым блеском." data-cursor="magnetic">Бронза</button>
+          </div>
+          <p class="mat-readout" id="matReadout" aria-live="polite">
+            АРХИТЕКТУРНЫЙ ГИПС — Бархатистая матовая поверхность, глубина рельефа до 90 мм, идеальная детализация тончайших линий.
+          </p>
+        </div>
+
+        <div class="plaque-col">
+          <p class="mono-label">НАВИГАЦИЯ И КОНТАКТЫ</p>
+          <div class="plaque-links">
+            <a href="#works" data-cursor="magnetic">Галерея работ</a>
+            <a href="#light-study" data-cursor="magnetic">Свет и рельеф</a>
+            <a href="#atelier" data-cursor="magnetic">Мастерская</a>
+            <button type="button" class="plaque-text-btn" id="footerCommBtn" data-cursor="magnetic">Запросить прайс →</button>
+            <a href="mailto:atelier@relief-studio.ru" data-cursor="magnetic">atelier@relief-studio.ru</a>
+            <a href="tel:+74957704120" data-cursor="magnetic">+7 (495) 770-41-20</a>
+          </div>
+        </div>
+
+        <div class="plaque-col">
+          <p class="mono-label">КАТАЛОГ ДЛЯ ДИЗАЙНЕРОВ (PDF)</p>
+          <p class="plaque-desc">Отправим каталог фактур, 3D-модели панно и условия партнёрства для студий интерьера.</p>
+          <form class="plaque-form" id="catalogForm" novalidate>
+            <label for="catEmail" class="sr-only">Email или Telegram</label>
+            <input id="catEmail" type="text" placeholder="email или @telegram" required>
+            <button type="submit" class="btn-bronze" data-cursor="magnetic">Получить</button>
+          </form>
+          <p class="plaque-fb" id="catFeedback" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="plaque-wordmark" aria-hidden="true">АТЕЛЬЕ РЕЛЬЕФ</div>
+
+      <div class="plaque-bottom">
+        <span class="mono-label">© 2026 АТЕЛЬЕ РЕЛЬЕФ · АВТОРСКАЯ ИНТЕРЬЕРНАЯ ПЛАСТИКА</span>
+        <a href="#hero" class="back-top" data-cursor="magnetic">НАВЕРХ ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: WORK LIGHTBOX -->
+  <dialog class="modal-dialog" id="workDialog" closedby="any" aria-labelledby="workDlgTitle">
+    <div class="modal-shell">
+      <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть">✕</button>
+      <div class="modal-work-grid" id="workDlgBody"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: COMMISSION FORM -->
+  <dialog class="modal-dialog modal-narrow" id="commDialog" closedby="any" aria-labelledby="commTitle">
+    <div class="modal-shell modal-pad">
+      <div class="modal-head">
+        <div>
+          <p class="mono-bronze">ИНДИВИДУАЛЬНЫЙ ПРОЕКТ</p>
+          <h2 id="commTitle" class="modal-title">ЗАКАЗАТЬ ЭСКИЗ И РАСЧЁТ</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть">✕</button>
+      </div>
+      <form class="comm-form" id="commForm" novalidate>
+        <label><span>Ваше имя / студия</span><input type="text" id="cName" placeholder="Анна, дизайн-бюро" required></label>
+        <label><span>Телефон или Telegram</span><input type="text" id="cContact" placeholder="+7 (999) 000-00-00 / @handle" required></label>
+        <label><span>Размер стены или идея</span><input type="text" id="cSize" placeholder="Гостиная, стена 3.2 × 2.8 м, барельеф"></label>
+        <button type="submit" class="btn-bronze btn-full">Отправить запрос мастеру</button>
+        <p class="plaque-fb" id="commFeedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- MOBILE NAV -->
+  <dialog class="modal-dialog modal-drawer" id="mobDialog" closedby="any" aria-labelledby="mobTitle">
+    <div class="drawer-shell">
+      <div class="modal-head">
+        <h2 id="mobTitle" class="modal-title">АТЕЛЬЕ РЕЛЬЕФ</h2>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть">✕</button>
+      </div>
+      <nav class="mob-links">
+        <a href="#works" data-mob-link>01 / Галерея работ</a>
+        <a href="#light-study" data-mob-link>02 / Свет и тень</a>
+        <a href="#atelier" data-mob-link>03 / Мастерская</a>
+        <a href="#plaque-footer" data-mob-link>04 / Материалы и контакты</a>
+      </nav>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./script.js" defer></script>
+</body>
+</html>

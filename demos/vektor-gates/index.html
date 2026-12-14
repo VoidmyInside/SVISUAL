@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ВЕКТОР ВОРОТ — Монтаж автоматических гаражных и промышленных ворот</title>
+  <meta name="description" content="Инженерный монтаж автоматических секционных, откатных, промышленных ворот и шлагбаумов под ключ. Калькулятор стоимости, гарантия 5 лет.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-reticle" id="cursorReticle" aria-hidden="true">
+    <span class="reticle-h"></span>
+    <span class="reticle-v"></span>
+    <span class="reticle-pill" id="cursorLabel"></span>
+  </div>
+
+  <!-- Floating Swiss-Engineering Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#hero" class="brand-mark" data-cursor="magnetic">
+        <span class="brand-cube" aria-hidden="true"></span>
+        <span class="brand-name">ВЕКТОР ВОРОТ</span>
+        <span class="brand-badge">ГОСТ / 5 ЛЕТ</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Навигация">
+        <a href="#systems" class="nav-link" data-section="systems" data-cursor="magnetic">Системы</a>
+        <a href="#calculator" class="nav-link" data-section="calculator" data-cursor="magnetic">Калькулятор</a>
+        <a href="#automation" class="nav-link" data-section="automation" data-cursor="magnetic">Автоматика</a>
+        <a href="#process" class="nav-link" data-section="process" data-cursor="magnetic">Монтаж</a>
+        <a href="#nameplate-footer" class="nav-link" data-section="nameplate-footer" data-cursor="magnetic">Паспорт</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+78005554820" class="header-phone" data-cursor="magnetic">8 (800) 555-48-20</a>
+        <button type="button" class="btn-amber" id="openMeasureBtn" data-cursor="magnetic">
+          Вызвать инженера
+        </button>
+        <button type="button" class="menu-toggle" id="openMobileNavBtn" aria-label="Открыть меню">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-curtain">
+    <!-- 01. HERO — ARCHITECTURAL GATE + LIVE REMOTE SIMULATION -->
+    <section class="hero" id="hero">
+      <div class="hero-media" data-parallax-speed="-0.15">
+        <img
+          src="./assets/images/hero-gates.jpg"
+          alt="Современный загородный дом с тёмными секционными автоматическими воротами и архитектурной подсветкой"
+          width="1344"
+          height="756"
+          fetchpriority="high"
+          decoding="async"
+        >
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <!-- Subtle moving architectural shutter ribs -->
+      <div class="shutter-overlay" id="heroShutter" aria-hidden="true">
+        <div class="shutter-slat"></div>
+        <div class="shutter-slat"></div>
+        <div class="shutter-slat"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy" data-parallax-speed="0.06">
+          <p class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            ЧАСТНЫЕ ГАРАЖИ · КОТТЕДЖИ · ПРОМЫШЛЕННЫЕ ТЕРМИНАЛЫ
+          </p>
+          <h1 class="hero-title">
+            АВТОМАТИКА<br>
+            <span class="text-amber">ВОРОТ</span> ПОД КЛЮЧ
+          </h1>
+          <p class="hero-lead">
+            Проектируем, привозим и монтируем тёплые секционные, консольные откатные,
+            промышленные панорамные ворота и скоростные шлагбаумы. Замер в день обращения,
+            монтаж за 1 рабочий день.
+          </p>
+          <div class="hero-cta">
+            <a href="#calculator" class="btn-amber btn-lg" data-cursor="magnetic">Рассчитать стоимость ↓</a>
+            <a href="#systems" class="btn-outline-light btn-lg" data-cursor="magnetic">Каталог систем</a>
+          </div>
+        </div>
+
+        <!-- Interactive Live Remote Control Demo Widget -->
+        <aside class="remote-widget" data-parallax-speed="0.16" aria-label="Демонстрация работы автоматики">
+          <div class="remote-head">
+            <span class="mono-label">ТЕСТ ПРИВОДА · 24V DC</span>
+            <span class="remote-state" id="remoteState">ЗАКРЫТО 0%</span>
+          </div>
+          <div class="gate-viz" aria-hidden="true">
+            <div class="gate-opening">
+              <div class="gate-interior-glow"></div>
+              <div class="gate-leaf" id="gateLeaf">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="gate-scale">
+              <span>3000 ММ</span>
+              <span>−45°C OK</span>
+            </div>
+          </div>
+          <div class="remote-controls">
+            <button type="button" class="remote-btn is-active" id="gateToggleBtn" data-cursor="magnetic">
+              ▲ ОТКРЫТЬ ВОРОТА
+            </button>
+          </div>
+          <dl class="remote-metrics">
+            <div><dt>Скорость</dt><dd>0.22 м/с</dd></div>
+            <div><dt>Шум</dt><dd>42 дБ</dd></div>
+            <div><dt>Ресурс</dt><dd>100 000 цикл.</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 02. TECHNICAL RULER RIBBON + STATS -->
+    <section class="ruler-strip" aria-label="Инженерные показатели">
+      <div class="ruler-ticks" aria-hidden="true"></div>
+      <div class="container stats-grid">
+        <div class="stat-item reveal-up">
+          <strong>1 480+</strong>
+          <span>установленных гаражных и промышленных ворот</span>
+        </div>
+        <div class="stat-item reveal-up">
+          <strong>45 мм</strong>
+          <span>толщина утеплённой сэндвич-панели (как стена в 2 кирпича)</span>
+        </div>
+        <div class="stat-item reveal-up">
+          <strong>−45°C</strong>
+          <span>стабильный запуск приводов в сильный мороз</span>
+        </div>
+        <div class="stat-item reveal-up">
+          <strong>5 лет</strong>
+          <span>официальная гарантия на полотно, пружины и автоматику</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. GATE SYSTEMS CATALOG WITH AUDIENCE FILTER -->
+    <section class="systems-section" id="systems" aria-labelledby="systemsTitle">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <p class="section-index">01 / КАТАЛОГ РЕШЕНИЙ</p>
+            <h2 id="systemsTitle" class="section-title">ТИПЫ ВОРОТ И ДОСТУПА</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Фильтр объектов">
+            <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-filter="all" data-cursor="magnetic">Все решения (4)</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="private" data-cursor="magnetic">Частный дом</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="industrial" data-cursor="magnetic">Бизнес и склады</button>
+          </div>
+        </div>
+
+        <div class="systems-grid" id="systemsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 04. LIVE INTERACTIVE BLUEPRINT CALCULATOR -->
+    <section class="calc-section" id="calculator" aria-labelledby="calcTitle">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <p class="section-index">02 / ИНЖЕНЕРНЫЙ КАЛЬКУЛЯТОР</p>
+            <h2 id="calcTitle" class="section-title">ТОЧНЫЙ РАСЧЁТ ЗА 30 СЕКУНД</h2>
+          </div>
+          <p class="section-lead">Подберите тип ворот, размеры проёма и комплектацию — чертёж и ориентировочная смета обновятся мгновенно.</p>
+        </div>
+
+        <div class="calc-layout reveal-up">
+          <div class="calc-controls">
+            <div class="calc-group">
+              <span class="mono-label">ТИП КОНСТРУКЦИИ</span>
+              <div class="calc-type-grid" id="calcTypes">
+                <button type="button" class="calc-type-btn is-active" data-type="sectional" data-base="78000" data-cursor="magnetic">Секционные гаражные</button>
+                <button type="button" class="calc-type-btn" data-type="sliding" data-base="96000" data-cursor="magnetic">Откатные уличные</button>
+                <button type="button" class="calc-type-btn" data-type="industrial" data-base="148000" data-cursor="magnetic">Промышленные</button>
+                <button type="button" class="calc-type-btn" data-type="roller" data-base="54000" data-cursor="magnetic">Рольворота / Бокс</button>
+              </div>
+            </div>
+
+            <div class="calc-sliders">
+              <div class="slider-row">
+                <div class="slider-labels">
+                  <label for="widthRange">Ширина проёма</label>
+                  <output id="widthOut" class="mono-accent">3.0 м</output>
+                </div>
+                <input type="range" id="widthRange" min="2.2" max="6.0" step="0.1" value="3.0">
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-labels">
+                  <label for="heightRange">Высота проёма</label>
+                  <output id="heightOut" class="mono-accent">2.4 м</output>
+                </div>
+                <input type="range" id="heightRange" min="2.0" max="4.5" step="0.1" value="2.4">
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <span class="mono-label">ОПЦИИ И АВТОМАТИКА</span>
+              <div class="calc-checks">
+                <label class="check-card" data-cursor="magnetic">
+                  <input type="checkbox" id="optMotor" checked data-add="28500">
+                  <span>Электропривод + 2 пульта</span>
+                  <small>+28 500 ₽</small>
+                </label>
+                <label class="check-card" data-cursor="magnetic">
+                  <input type="checkbox" id="optMount" checked data-add="19000">
+                  <span>Монтаж под ключ и настройка</span>
+                  <small>+19 000 ₽</small>
+                </label>
+                <label class="check-card" data-cursor="magnetic">
+                  <input type="checkbox" id="optWicket" data-add="34000">
+                  <span>Встроенная калитка в полотне</span>
+                  <small>+34 000 ₽</small>
+                </label>
+                <label class="check-card" data-cursor="magnetic">
+                  <input type="checkbox" id="optSmart" data-add="9800">
+                  <span>Wi-Fi модуль (открытие со смартфона)</span>
+                  <small>+9 800 ₽</small>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Live Blueprint Visualization + Total -->
+          <div class="calc-preview">
+            <div class="blueprint-box">
+              <div class="blueprint-head">
+                <span class="mono-label">ЧЕРТЁЖ ПРОЁМА · МАСШТАБ LIVE</span>
+                <span class="mono-label" id="bpArea">7.2 м²</span>
+              </div>
+              <div class="blueprint-canvas">
+                <div class="bp-dim-top" id="bpWidthLabel">3 000 мм</div>
+                <div class="bp-stage">
+                  <div class="bp-dim-left" id="bpHeightLabel">2 400 мм</div>
+                  <div class="bp-door" id="bpDoor">
+                    <div class="bp-panel"></div>
+                    <div class="bp-panel"></div>
+                    <div class="bp-panel"></div>
+                    <div class="bp-panel"></div>
+                    <div class="bp-wicket" id="bpWicket" hidden>КАЛИТКА</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-summary">
+              <div>
+                <span class="mono-label">ОРИЕНТИРОВОЧНАЯ СМЕТА</span>
+                <strong class="calc-price" id="calcTotal">125 500 ₽</strong>
+                <p class="calc-subnote" id="calcSummaryText">Секционные гаражные · 3.0 × 2.4 м · Привод + Монтаж</p>
+              </div>
+              <button type="button" class="btn-amber btn-full" id="lockEstimateBtn" data-cursor="magnetic">
+                Зафиксировать цену и вызвать замерщика →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. AUTOMATION & COLD CLIMATE SECTION (DARK PARALLAX STAGE) -->
+    <section class="automation-section" id="automation" aria-labelledby="autoTitle">
+      <div class="seam-top" aria-hidden="true"></div>
+      <div class="auto-bg" data-parallax-speed="-0.14" aria-hidden="true">
+        <img src="./assets/images/gate-automation.jpg" alt="" width="1344" height="756" loading="lazy" decoding="async">
+        <div class="auto-vignette"></div>
+      </div>
+      <div class="auto-ghost" id="autoGhost" aria-hidden="true">AUTOMATION · 24V PRECISION · SILENT DRIVE ·</div>
+
+      <div class="container auto-inner">
+        <div class="auto-header reveal-up">
+          <p class="section-index section-index--light">03 / НАДЁЖНАЯ МЕХАНИКА</p>
+          <h2 id="autoTitle" class="section-title section-title--light">АВТОМАТИКА БЕЗ ОТКАЗОВ ЗИМОЙ И ЛЕТОМ</h2>
+          <p class="auto-lead">Ставим проверенные редукторы со стальными шестернями, фотоэлементы безопасности и арктическую смазку. Плавный старт и мягкая остановка берегут механику годами.</p>
+        </div>
+
+        <div class="auto-cards">
+          <article class="auto-card reveal-up">
+            <span class="mono-accent">01 / БРЕНДЫ ПРИВОДОВ</span>
+            <h3>Alutech, Came, Nice, Hörmann</h3>
+            <p>Подбираем тяговое усилие с запасом 35% под вес вашего полотна и ветровую нагрузку региона. Работают от пульта, кнопки, GSM-звонка и умного дома.</p>
+          </article>
+          <article class="auto-card reveal-up">
+            <span class="mono-accent">02 / ЗАЩИТА ОТ ЗАЩЕМЛЕНИЯ</span>
+            <h3>Фотоэлементы и стоп-датчики</h3>
+            <p>Если в проёме окажется автомобиль, ребёнок или предмет — автоматика мгновенно остановит полотно и поднимет его обратно вверх.</p>
+          </article>
+          <article class="auto-card reveal-up">
+            <span class="mono-accent">03 / ЕСЛИ ПРОПАЛ СВЕТ</span>
+            <h3>Аварийная разблокировка + АКБ</h3>
+            <p>Встроенный механический расцепитель позволяет легко открыть ворота вручную за 5 секунд, а опция резервной батареи сохраняет автоход до 15 циклов.</p>
+          </article>
+        </div>
+      </div>
+      <div class="seam-bottom" aria-hidden="true"></div>
+    </section>
+
+    <!-- 06. TURNKEY PROCESS TIMELINE -->
+    <section class="process-section" id="process" aria-labelledby="processTitle">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <p class="section-index">04 / ЭТАПЫ РАБОТЫ</p>
+            <h2 id="processTitle" class="section-title">ОТ ЗАМЕРА ДО ПЕРВОГО НАЖАТИЯ ПУЛЬТА</h2>
+          </div>
+        </div>
+
+        <ol class="process-grid">
+          <li class="process-step reveal-up">
+            <span class="step-num">01</span>
+            <h3>Лазерный замер (0 ₽)</h3>
+            <p>Инженер привозит образцы панелей и палитру RAL, проверяет проём, притолоку и закладные.</p>
+          </li>
+          <li class="process-step reveal-up">
+            <span class="step-num">02</span>
+            <h3>Договор и заводской заказ</h3>
+            <p>Фиксируем смету без скрытых доплат. Производство по точным миллиметрам за 5–10 дней.</p>
+          </li>
+          <li class="process-step reveal-up">
+            <span class="step-num">03</span>
+            <h3>Чистый монтаж за 1 день</h3>
+            <p>Штатная бригада собирает направляющие, балансирует пружины, программирует пульты и фотоэлементы.</p>
+          </li>
+          <li class="process-step reveal-up">
+            <span class="step-num">04</span>
+            <h3>Паспорт и сервис 24/7</h3>
+            <p>Передаём ключи, технический паспорт и официальную гарантию 5 лет с плановым ТО.</p>
+          </li>
+        </ol>
+
+        <div class="hem-cue" aria-hidden="true">
+          <span></span>
+          <em class="mono-label">↓ СЕРВИСНЫЙ ШИЛЬДИК И ТЕХПАСПОРТ ВЕКТОР ВОРОТ ↓</em>
+          <span></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 07. UNIQUE FOOTER — RIVETED INDUSTRIAL SPEC NAMEPLATE (CURTAIN REVEAL) -->
+  <footer class="nameplate-footer" id="nameplate-footer" aria-label="Технический паспорт и контакты ВЕКТОР ВОРОТ">
+    <div class="container nameplate-frame">
+      <span class="rivet rivet-tl" aria-hidden="true"></span>
+      <span class="rivet rivet-tr" aria-hidden="true"></span>
+      <span class="rivet rivet-bl" aria-hidden="true"></span>
+      <span class="rivet rivet-br" aria-hidden="true"></span>
+
+      <div class="nameplate-top">
+        <span class="mono-label">TECHNICAL NAMEPLATE · SER. NO. VKT-2026-8841</span>
+        <span class="mono-label">EN 13241-1 · ГОСТ 31174-2017</span>
+      </div>
+
+      <div class="nameplate-cols">
+        <div class="np-col">
+          <p class="mono-accent">РЕЖИМЫ РАБОТЫ ПРИВОДА / DIAGNOSTIC</p>
+          <div class="mode-pills" role="group" aria-label="Режимы эксплуатации">
+            <button type="button" class="mode-pill is-active" data-mode="СТАНДАРТ 24V — Плавный пуск/стоп, 0.22 м/с, ресурс 100 000 циклов для ежедневного въезда." data-cursor="magnetic">СТАНДАРТ</button>
+            <button type="button" class="mode-pill" data-mode="ЗИМНИЙ РЕЖИМ (−45°C) — Повышенный стартовый момент редуктора + обогрев блока управления." data-cursor="magnetic">ЗИМА −45°C</button>
+            <button type="button" class="mode-pill" data-mode="СЕРВИС 24/7 — Аварийный выезд мастера по ремонту пружин, тросов и автоматики за 2 часа." data-cursor="magnetic">СЕРВИС 24/7</button>
+          </div>
+          <p class="mode-readout" id="modeReadout" aria-live="polite">
+            СТАНДАРТ 24V — Плавный пуск/стоп, 0.22 м/с, ресурс 100 000 циклов для ежедневного въезда.
+          </p>
+        </div>
+
+        <div class="np-col">
+          <p class="mono-accent">НАВИГАЦИЯ И КОНТАКТЫ</p>
+          <div class="np-links">
+            <a href="#systems" data-cursor="magnetic">Типы ворот</a>
+            <a href="#calculator" data-cursor="magnetic">Калькулятор</a>
+            <a href="#automation" data-cursor="magnetic">Автоматика</a>
+            <a href="#process" data-cursor="magnetic">Этапы монтажа</a>
+            <a href="tel:+78005554820" data-cursor="magnetic">8 (800) 555-48-20</a>
+            <button type="button" class="np-text-btn" id="footerMeasureBtn" data-cursor="magnetic">Заказать замер →</button>
+          </div>
+        </div>
+
+        <div class="np-col">
+          <p class="mono-accent">БЫСТРАЯ ЗАЯВКА НА ЗАМЕР</p>
+          <form class="np-form" id="footerForm" novalidate>
+            <label for="npPhone" class="sr-only">Телефон</label>
+            <input id="npPhone" type="tel" placeholder="+7 (___) ___-__-__" required>
+            <button type="submit" class="btn-amber" data-cursor="magnetic">Жду звонка</button>
+          </form>
+          <p class="np-feedback" id="npFeedback" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="nameplate-wordmark" aria-hidden="true">ВЕКТОР ВОРОТ</div>
+
+      <div class="nameplate-bottom">
+        <span class="mono-label">© 2026 ВЕКТОР ВОРОТ · ИНЖЕНЕРНЫЙ МОНТАЖ СИСТЕМ ДОСТУПА</span>
+        <a href="#hero" class="back-top" data-cursor="magnetic">НАВЕРХ ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NATIVE MODAL: SYSTEM DETAILS -->
+  <dialog class="modal-dialog" id="systemDialog" closedby="any" aria-labelledby="sysDialogTitle">
+    <div class="modal-shell">
+      <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть">✕</button>
+      <div class="modal-sys-grid" id="sysDialogBody"></div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE MODAL: ENGINEER MEASURE REQUEST -->
+  <dialog class="modal-dialog modal-narrow" id="measureDialog" closedby="any" aria-labelledby="measureTitle">
+    <div class="modal-shell modal-pad">
+      <div class="modal-head">
+        <div>
+          <p class="mono-accent">ВЫЕЗД ИНЖЕНЕРА · 0 ₽</p>
+          <h2 id="measureTitle" class="modal-title">ЗАЯВКА НА ЗАМЕР И СМЕТУ</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть">✕</button>
+      </div>
+      <p class="modal-note" id="measureContext">Инженер привезёт образцы сэндвич-панелей, сделает лазерный замер и рассчитает точную стоимость монтажа.</p>
+      <form class="measure-form" id="measureForm" novalidate>
+        <label>
+          <span>Ваше имя</span>
+          <input type="text" id="mName" placeholder="Александр" required>
+        </label>
+        <label>
+          <span>Телефон</span>
+          <input type="tel" id="mPhone" placeholder="+7 (999) 000-00-00" required>
+        </label>
+        <label>
+          <span>Объект (необязательно)</span>
+          <input type="text" id="mNote" placeholder="Частный гараж / Склад / Коттедж">
+        </label>
+        <button type="submit" class="btn-amber btn-full">Отправить заявку</button>
+        <p class="np-feedback" id="measureFeedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- MOBILE NAV -->
+  <dialog class="modal-dialog modal-drawer" id="mobileNavDialog" closedby="any" aria-labelledby="mobNavTitle">
+    <div class="drawer-shell">
+      <div class="modal-head">
+        <h2 id="mobNavTitle" class="modal-title">ВЕКТОР ВОРОТ</h2>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть">✕</button>
+      </div>
+      <nav class="mob-links">
+        <a href="#systems" data-mob-link>01 / Типы ворот</a>
+        <a href="#calculator" data-mob-link>02 / Калькулятор</a>
+        <a href="#automation" data-mob-link>03 / Автоматика</a>
+        <a href="#process" data-mob-link>04 / Этапы монтажа</a>
+        <a href="#nameplate-footer" data-mob-link>05 / Техпаспорт</a>
+      </nav>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЯСНО — Центр зрения, диагностика и салон авторской оптики</title>
+  <meta name="description" content="Клиническая диагностика зрения за 45 минут, подбор немецких линз и дизайнерских оправ. Онлайн-тест чёткости и запись к оптометристу.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Optical Refractive Lens Cursor -->
+  <div class="lens-cursor" id="lensCursor" aria-hidden="true">
+    <span class="lens-cross"></span>
+    <span class="lens-label" id="lensLabel"></span>
+  </div>
+
+  <!-- Light Frosted Optical Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#hero" class="brand-mark" data-cursor="magnetic">
+        <span class="iris-ring" aria-hidden="true"></span>
+        <span class="brand-name">ЯСНО</span>
+        <span class="brand-sub">OPTICS &amp; CLINIC</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#diagnostics" class="nav-link" data-section="diagnostics" data-cursor="magnetic">Диагностика</a>
+        <a href="#frames" class="nav-link" data-section="frames" data-cursor="magnetic">Оправы</a>
+        <a href="#vision-test" class="nav-link" data-section="vision-test" data-cursor="magnetic">Тест зрения</a>
+        <a href="#rx-footer" class="nav-link" data-section="rx-footer" data-cursor="magnetic">Рецепт Rx</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-cobalt" id="openBookBtn" data-cursor="magnetic">
+          Проверить зрение
+        </button>
+        <button type="button" class="menu-toggle" id="openMobBtn" aria-label="Меню">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-curtain">
+    <!-- 01. HERO — OPTICAL LIGHT & FOCUS PULL -->
+    <section class="hero" id="hero">
+      <div class="hero-media" data-parallax-speed="-0.14">
+        <img
+          src="./assets/images/hero-optics.jpg"
+          alt="Светлый минималистичный салон оптики ЯСНО с коллекцией оправ и мягким дневным светом"
+          width="1344"
+          height="756"
+          fetchpriority="high"
+          decoding="async"
+        >
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy" data-parallax-speed="0.06">
+          <p class="eyebrow">
+            <span class="optic-badge">1.0 / 100%</span>
+            КЛИНИЧЕСКАЯ ОПТОМЕТРИЯ · АВТОРСКАЯ ОПТИКА
+          </p>
+          <h1 class="hero-title">
+            МИР В <span class="focus-word">ИДЕАЛЬНОМ</span><br>
+            ФОКУСЕ
+          </h1>
+          <p class="hero-lead">
+            Точная аппаратная диагностика зрения за 45 минут по международному протоколу,
+            немецкие линзы с защитой от синего света и коллекция титановых и ацетатных оправ,
+            которые хочется носить каждый день.
+          </p>
+          <div class="hero-cta">
+            <button type="button" class="btn-cobalt btn-lg" id="heroBookBtn" data-cursor="magnetic">
+              Записаться на проверку — 0 ₽*
+            </button>
+            <a href="#vision-test" class="btn-glass btn-lg" data-cursor="magnetic">
+              Интерактивный тест зрения ↓
+            </a>
+          </div>
+          <p class="hero-footnote">*Бесплатная расширенная проверка при заказе очков или контактных линз.</p>
+        </div>
+
+        <aside class="optic-card" data-parallax-speed="0.16" aria-label="Показатели клиники">
+          <div class="optic-card-top">
+            <span class="mono-label">ПРОТОКОЛ ZEISS / ESSILOR</span>
+            <span class="live-dot">ПРИЁМ СЕГОДНЯ</span>
+          </div>
+          <dl class="optic-specs">
+            <div><dt>Время проверки</dt><dd>45 минут</dd></div>
+            <div><dt>Точность подбора</dt><dd>±0.01 D</dd></div>
+            <div><dt>Изготовление очков</dt><dd>от 1 дня</dd></div>
+          </dl>
+          <a href="#frames" class="optic-link" data-cursor="magnetic">Смотреть коллекцию оправ →</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 02. OPTICAL DIAGNOSTICS — FOCUS-PULL REVEAL -->
+    <section class="diag-section" id="diagnostics" aria-labelledby="diagTitle">
+      <div class="container">
+        <div class="diag-split">
+          <div class="diag-copy focus-reveal">
+            <p class="section-index">01 / КЛИНИЧЕСКАЯ ДИАГНОСТИКА</p>
+            <h2 id="diagTitle" class="section-title">НЕ 5 МИНУТ НА БЕГУ, А ПОЛНЫЙ РАЗБОР ВАШЕГО ЗРЕНИЯ</h2>
+            <p class="body-muted">
+              Мы проверяем не только строчки «Ш Б», но и бинокулярный баланс, аккомодацию при работе за экраном,
+              скрытый астигматизм и состояние сетчатки — чтобы в новых очках не болела голова и не уставали глаза.
+            </p>
+            <ul class="diag-list">
+              <li><strong>Авторефрактометрия и кератотопография</strong> — цифровая карта роговицы за 2 минуты.</li>
+              <li><strong>Бинокулярные и компьютерные тесты</strong> — подбираем идеальную коррекцию под работу за монитором и вождение ночью.</li>
+              <li><strong>Точный рецепт на руки</strong> — с межзрачковым расстоянием (PD) и рекомендациями по линзам.</li>
+            </ul>
+            <button type="button" class="btn-cobalt" id="diagBookBtn" data-cursor="magnetic">Выбрать удобное время →</button>
+          </div>
+
+          <div class="diag-visual focus-reveal" data-parallax-speed="0.06">
+            <div class="diag-photo-frame">
+              <img src="./assets/images/optics-diagnostic.jpg" alt="Современный кабинет аппаратной диагностики зрения ЯСНО" width="1344" height="756" loading="lazy" decoding="async">
+              <div class="diag-hud">
+                <span>OD −0.75 · CYL −0.25</span>
+                <span>OS −0.50 · PD 64 MM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. DESIGNER EYEWEAR BOUTIQUE CATALOG -->
+    <section class="frames-section" id="frames" aria-labelledby="framesTitle">
+      <div class="container">
+        <div class="section-head focus-reveal">
+          <div>
+            <p class="section-index">02 / КОЛЛЕКЦИЯ ОПРАВ И ЛИНЗ</p>
+            <h2 id="framesTitle" class="section-title">ОПРАВЫ, КОТОРЫЕ НЕ ЧУВСТВУЕШЬ</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Фильтр оптики">
+            <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="all" data-cursor="magnetic">Все (6)</button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="optical" data-cursor="magnetic">Оправы</button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="sun" data-cursor="magnetic">Солнцезащитные</button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="lenses" data-cursor="magnetic">Умные линзы</button>
+          </div>
+        </div>
+
+        <div class="frames-grid" id="framesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 04. INTERACTIVE OPTOMETRY SIMULATOR (SIVTSEV CHART + ASTIGMATISM DIAL) -->
+    <section class="test-section" id="vision-test" aria-labelledby="testTitle">
+      <div class="seam-dark-top" aria-hidden="true"></div>
+      <div class="container test-inner">
+        <div class="test-header focus-reveal">
+          <p class="section-index section-index--light">03 / ИНТЕРАКТИВНАЯ ПРОВЕРКА</p>
+          <h2 id="testTitle" class="section-title section-title--light">СИМУЛЯТОР ФОКУСА И ТЕСТ НА АСТИГМАТИЗМ</h2>
+          <p class="test-lead">Подвигайте ползунок диоптрий, чтобы ощутить разницу между «минус 1.5» и точной асферической коррекцией, или проверьте равномерность лучей на астигматизм.</p>
+        </div>
+
+        <div class="test-grid">
+          <!-- Interactive Sivtsev Diopter Simulator -->
+          <div class="test-panel focus-reveal">
+            <div class="panel-top">
+              <span class="mono-accent">ТАБЛИЦА СИВЦЕВА · СИМУЛЯЦИЯ</span>
+              <span class="mono-label" id="diopterBadge">0.00 D · ЧЁТКОЕ ЗРЕНИЕ</span>
+            </div>
+
+            <div class="sivtsev-board" id="sivtsevBoard" aria-label="Таблица проверки чёткости">
+              <div class="sv-row sv-1"><span>Ш</span><span>Б</span></div>
+              <div class="sv-row sv-2"><span>М</span><span>Н</span><span>К</span></div>
+              <div class="sv-row sv-3"><span>Ы</span><span>М</span><span>Б</span><span>Ш</span></div>
+              <div class="sv-row sv-4"><span>Б</span><span>Ы</span><span>Н</span><span>К</span><span>М</span></div>
+              <div class="sv-row sv-5"><span>И</span><span>Н</span><span>Ш</span><span>М</span><span>К</span><span>Ы</span></div>
+            </div>
+
+            <div class="diopter-control">
+              <div class="diopter-labels">
+                <label for="diopterSlider">Имитация близорукости (диоптрии)</label>
+                <button type="button" class="reset-focus-btn" id="resetFocusBtn" data-cursor="magnetic">Надеть очки ЯСНО (0.00 D)</button>
+              </div>
+              <input type="range" id="diopterSlider" min="0" max="2.5" step="0.25" value="0">
+            </div>
+          </div>
+
+          <!-- Astigmatism Radial Fan Test -->
+          <div class="test-panel focus-reveal">
+            <div class="panel-top">
+              <span class="mono-accent">ТЕСТ НА АСТИГМАТИЗМ</span>
+              <span class="mono-label">ЛУЧИСТАЯ ФИГУРА</span>
+            </div>
+
+            <div class="astig-stage">
+              <svg viewBox="0 0 220 220" class="astig-svg" aria-label="Лучистая фигура для самопроверки на астигматизм">
+                <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                  <line x1="110" y1="14" x2="110" y2="80" />
+                  <line x1="110" y1="140" x2="110" y2="206" />
+                  <line x1="14" y1="110" x2="80" y2="110" />
+                  <line x1="140" y1="110" x2="206" y2="110" />
+                  <line x1="42" y1="42" x2="88" y2="88" />
+                  <line x1="132" y1="132" x2="178" y2="178" />
+                  <line x1="178" y1="42" x2="132" y2="88" />
+                  <line x1="88" y1="132" x2="42" y2="178" />
+                  <line x1="62" y1="27" x2="95" y2="84" />
+                  <line x1="125" y1="136" x2="158" y2="193" />
+                  <line x1="158" y1="27" x2="125" y2="84" />
+                  <line x1="95" y1="136" x2="62" y2="193" />
+                  <line x1="27" y1="62" x2="84" y2="95" />
+                  <line x1="136" y1="125" x2="193" y2="158" />
+                  <line x1="193" y1="62" x2="136" y2="95" />
+                  <line x1="84" y1="125" x2="27" y2="158" />
+                </g>
+                <circle cx="110" cy="110" r="6" fill="var(--cobalt)" />
+              </svg>
+            </div>
+
+            <p class="astig-note">
+              Закройте один глаз и посмотрите в синюю точку с расстояния 50 см. Если часть линий кажется темнее, толще или расплывчатее остальных — стоит пройти точную проверку на скрытый астигматизм.
+            </p>
+            <button type="button" class="btn-cobalt btn-full" id="astigBookBtn" data-cursor="magnetic">
+              Записаться на полную диагностику →
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="seam-dark-bottom" aria-hidden="true"></div>
+    </section>
+
+    <div class="container curtain-cue" aria-hidden="true">
+      <span></span>
+      <em class="mono-label">↓ РЕЦЕПТ ОПТОМЕТРИСТА RX И ТАБЛИЦА ЯСНО ↓</em>
+      <span></span>
+    </div>
+  </main>
+
+  <!-- 05. UNIQUE FOOTER — RX PRESCRIPTION CARD & HOVER-SHARPENING EYE CHART -->
+  <footer class="rx-footer" id="rx-footer" aria-label="Рецепт оптометриста и контакты центра зрения ЯСНО">
+    <div class="container rx-card">
+      <div class="rx-header-strip">
+        <span class="mono-accent">℞ PRESCRIPTION CARD · YASNO VISION CLINIC</span>
+        <span class="mono-label">ЛИЦЕНЗИЯ МИНЗДРАВА · ЕЖЕДНЕВНО 09:00 — 21:00</span>
+      </div>
+
+      <div class="rx-columns">
+        <div class="rx-col">
+          <p class="mono-label">ПРИМЕР ТОЧНОГО РЕЦЕПТА</p>
+          <table class="rx-mini-table">
+            <thead>
+              <tr><th>EYE</th><th>SPH</th><th>CYL</th><th>AX</th><th>PD</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>OD (прав.)</td><td>−0.75</td><td>−0.25</td><td>175°</td><td rowspan="2">64</td></tr>
+              <tr><td>OS (лев.)</td><td>−0.50</td><td>0.00</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <p class="rx-tip">Наведите курсор на нижнюю строчку таблицы — оптическая линза сфокусирует взгляд.</p>
+        </div>
+
+        <div class="rx-col">
+          <p class="mono-label">РАЗДЕЛЫ И САЛОНЫ</p>
+          <div class="rx-links">
+            <a href="#diagnostics" data-cursor="magnetic">Диагностика 45 мин</a>
+            <a href="#frames" data-cursor="magnetic">Каталог оправ</a>
+            <a href="#vision-test" data-cursor="magnetic">Тест зрения</a>
+            <button type="button" class="rx-text-btn" id="footerBookBtn" data-cursor="magnetic">Запись к врачу →</button>
+            <a href="tel:+74951208810" data-cursor="magnetic">+7 (495) 120-88-10</a>
+            <span class="rx-addr">ул. Большая Никитская, 24</span>
+          </div>
+        </div>
+
+        <div class="rx-col">
+          <p class="mono-label">ЗАПИСЬ В 1 КЛИК</p>
+          <form class="rx-form" id="rxForm" novalidate>
+            <label for="rxPhone" class="sr-only">Телефон для записи</label>
+            <input id="rxPhone" type="tel" placeholder="+7 (___) ___-__-__" required>
+            <button type="submit" class="btn-cobalt" data-cursor="magnetic">Записаться</button>
+          </form>
+          <p class="rx-feedback" id="rxFeedback" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- Interactive Optical Chart Wordmark (sharpens on hover!) -->
+      <div class="rx-chart-wordmark" id="rxChartWord" data-cursor="lens" aria-label="ЯСНО 1.0">
+        <span class="chart-letters">Ш Б · М Н К · ЯСНО</span>
+      </div>
+
+      <div class="rx-bottom">
+        <span class="mono-label">© 2026 ЯСНО — ЦЕНТР ЗРЕНИЯ И ОПТИКИ</span>
+        <a href="#hero" class="back-top" data-cursor="magnetic">НАВЕРХ ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: FRAME DETAILS -->
+  <dialog class="modal-dialog" id="frameDialog" closedby="any" aria-labelledby="frameDlgTitle">
+    <div class="modal-shell">
+      <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть">✕</button>
+      <div class="modal-frame-grid" id="frameDlgBody"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: APPOINTMENT BOOKING -->
+  <dialog class="modal-dialog modal-narrow" id="bookDialog" closedby="any" aria-labelledby="bookTitle">
+    <div class="modal-shell modal-pad">
+      <div class="modal-head">
+        <div>
+          <p class="mono-accent">ОНЛАЙН-ЗАПИСЬ · ОПТОМЕТРИСТ</p>
+          <h2 id="bookTitle" class="modal-title">ЗАПИСАТЬСЯ В ЦЕНТР ЯСНО</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть">✕</button>
+      </div>
+      <form class="book-form" id="bookForm" novalidate>
+        <label>
+          <span>Услуга</span>
+          <select id="bookService">
+            <option>Комплексная диагностика зрения (45 мин)</option>
+            <option>Подбор оправы и немецких линз со стилистом</option>
+            <option>Проверка детского зрения (6+ лет)</option>
+            <option>Подбор контактных линз (в т.ч. торических)</option>
+          </select>
+        </label>
+        <label>
+          <span>Имя</span>
+          <input type="text" id="bookName" placeholder="Мария" required>
+        </label>
+        <label>
+          <span>Телефон</span>
+          <input type="tel" id="bookPhone" placeholder="+7 (999) 000-00-00" required>
+        </label>
+        <button type="submit" class="btn-cobalt btn-full">Подтвердить запись</button>
+        <p class="rx-feedback" id="bookFeedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- MOBILE NAV -->
+  <dialog class="modal-dialog modal-drawer" id="mobNavDialog" closedby="any" aria-labelledby="mobTitle">
+    <div class="drawer-shell">
+      <div class="modal-head">
+        <h2 id="mobTitle" class="modal-title">ЯСНО ОПТИКА</h2>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть">✕</button>
+      </div>
+      <nav class="mob-links">
+        <a href="#diagnostics" data-mob-link>01 / Диагностика</a>
+        <a href="#frames" data-mob-link>02 / Коллекция оправ</a>
+        <a href="#vision-test" data-mob-link>03 / Тест зрения</a>
+        <a href="#rx-footer" data-mob-link>04 / Рецепт Rx и контакты</a>
+      </nav>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./script.js" defer></script>
+</body>
+</html>

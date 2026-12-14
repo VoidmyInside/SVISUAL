@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIQUID DRIP — Личный бренд плотной одежды и ручной шелкографии</title>
+  <meta name="description" content="LIQUID DRIP — лимитированный мини-бренд футболок, худи, свитшотов и лонгсливов с авторскими принтами ручной шелкографией. DROP 04.">
+  <meta name="theme-color" content="#0D0D0F">
+
+  <!-- Editorial Cyrillic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-ink="vermilion">
+  <!-- Decorative top scroll progress indicator (CSS scroll-timeline + JS fallback) -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Subtle 35mm editorial grain overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Custom Liquid Silkscreen Cursor (pointer: fine & no reduced motion only) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Fixed Floating Editorial Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#hero" class="brand-mark magnetic" data-cursor="magnetic" aria-label="LIQUID DRIP — На главную">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">LIQUID DRIP</span>
+        <span class="brand-tag">DROP 04</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#manifesto" class="nav-link" data-section="manifesto" data-cursor="magnetic">О дропе</a>
+        <a href="#collection" class="nav-link" data-section="collection" data-cursor="magnetic">Коллекция</a>
+        <a href="#craft" class="nav-link" data-section="craft" data-cursor="magnetic">Мастерская</a>
+        <a href="#lookbook" class="nav-link" data-section="lookbook" data-cursor="magnetic">Лукбук</a>
+        <a href="#care-footer" class="nav-link" data-section="care-footer" data-cursor="magnetic">Бирка</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-ghost magnetic" id="openSizeGuideBtn" data-cursor="magnetic">
+          Замеры
+        </button>
+        <button type="button" class="btn-bag magnetic" id="openBagBtn" data-cursor="magnetic" aria-label="Открыть заказ">
+          <span>Заказ</span>
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
+        <button type="button" class="menu-toggle" id="openMobileMenuBtn" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Curtain (peels up over the Care Label Footer) -->
+  <main class="page-curtain" id="mainCurtain">
+
+    <!-- 01. HERO SECTION — 3-PLANE PARALLAX -->
+    <section class="hero" id="hero" aria-label="Кампания DROP 04">
+      <div class="hero-media-wrap" data-parallax-speed="-0.16">
+        <img
+          src="./assets/images/hero-editorial.jpg"
+          alt="Кампания LIQUID DRIP DROP 04 — модели в оверсайз худи и футболке с авторскими принтами в бетонном лофте"
+          width="1344"
+          height="756"
+          fetchpriority="high"
+          decoding="async"
+          class="hero-image"
+        >
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-grid-lines" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy" data-parallax-speed="0.06">
+          <p class="eyebrow hero-reveal" style="--reveal-delay: 0.05s">
+            <span class="reg-mark" aria-hidden="true">⊕</span>
+            ЛИЧНЫЙ МИНИ-БРЕНД · DROP 04 — «ТИШИНА И КРАСКА»
+          </p>
+
+          <h1 class="hero-title">
+            <span class="title-line hero-reveal" style="--reveal-delay: 0.14s">LIQUID</span>
+            <span class="title-line title-line--accent hero-reveal" style="--reveal-delay: 0.24s">
+              DRIP<sup class="title-sup">04</sup>
+            </span>
+          </h1>
+
+          <p class="hero-lead hero-reveal" style="--reveal-delay: 0.34s">
+            Лимитированные футболки, худи, свитшоты и лонгсливы из плотного хлопка 320–480 г/м²
+            с авторскими принтами ручной шелкографией. Тираж 30–50 штук, без допечаток.
+          </p>
+
+          <div class="hero-cta-row hero-reveal" style="--reveal-delay: 0.44s">
+            <a href="#collection" class="btn-primary magnetic" data-cursor="magnetic">
+              <span>Смотреть коллекцию</span>
+              <span class="btn-arrow" aria-hidden="true">↓</span>
+            </a>
+            <a href="#craft" class="btn-outline-light magnetic" data-cursor="magnetic">
+              Как печатаем
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-spec-card hero-reveal" style="--reveal-delay: 0.52s" data-parallax-speed="0.18" aria-label="Паспорт дропа">
+          <div class="spec-card-head">
+            <span class="mono-label">BATCH #04-2026</span>
+            <span class="status-pill"><span class="status-dot"></span> В НАЛИЧИИ</span>
+          </div>
+          <dl class="spec-card-list">
+            <div>
+              <dt>Плотность</dt>
+              <dd>320–480 GSM</dd>
+            </div>
+            <div>
+              <dt>Печать</dt>
+              <dd>Шелкография / Puff</dd>
+            </div>
+            <div>
+              <dt>Позиций</dt>
+              <dd>8 силуэтов</dd>
+            </div>
+          </dl>
+          <a href="#collection" class="spec-card-link" data-cursor="magnetic">
+            Перейти к 8 вещам дропа →
+          </a>
+        </aside>
+      </div>
+
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <span class="mono-label">СКРОЛЛ</span>
+        <span class="scroll-cue-line"></span>
+      </div>
+    </section>
+
+    <!-- 02. MANIFESTO & SEAMLESS PAPER OVERLAP TRANSITION -->
+    <section class="manifesto-section" id="manifesto" aria-labelledby="manifestoHeading">
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track">
+          <span>LIQUID DRIP STUDIO</span><span class="marquee-sep">✦</span>
+          <span>320 GSM HEAVY TEE</span><span class="marquee-sep">✦</span>
+          <span>480 GSM BOXY HOODIE</span><span class="marquee-sep">✦</span>
+          <span>420 GSM CREWNECK</span><span class="marquee-sep">✦</span>
+          <span>HAND-PULLED SILKSCREEN</span><span class="marquee-sep">✦</span>
+          <span>ZERO RESTOCK</span><span class="marquee-sep">✦</span>
+          <span>LIQUID DRIP STUDIO</span><span class="marquee-sep">✦</span>
+          <span>320 GSM HEAVY TEE</span><span class="marquee-sep">✦</span>
+          <span>480 GSM BOXY HOODIE</span><span class="marquee-sep">✦</span>
+          <span>420 GSM CREWNECK</span><span class="marquee-sep">✦</span>
+          <span>HAND-PULLED SILKSCREEN</span><span class="marquee-sep">✦</span>
+          <span>ZERO RESTOCK</span><span class="marquee-sep">✦</span>
+        </div>
+      </div>
+
+      <div class="container manifesto-grid">
+        <div class="manifesto-left reveal-up">
+          <p class="section-index">01 / ФИЛОСОФИЯ ДРОПА</p>
+          <h2 id="manifestoHeading" class="manifesto-quote">
+            Плотный хлопок, который держит форму годами, и живой слой краски <span class="text-accent">вручную</span>.
+          </h2>
+        </div>
+
+        <div class="manifesto-right reveal-up" style="--stagger: 1">
+          <p class="body-lg">
+            <strong>LIQUID DRIP</strong> — независимая мастерская и личный мини-бренд. Мы выпускаем вещи
+            небольшими пронумерованными сериями: вываренный хлопок с архитектурным оверсайз-кроем
+            и графика, продавленная ракелем через сетку в два-три плотных слоя.
+          </p>
+
+          <div class="metrics-row">
+            <div class="metric-box">
+              <span class="metric-value">480<small>г/м²</small></span>
+              <span class="metric-label">тяжёлый футер худи</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-value">30–50<small>шт.</small></span>
+              <span class="metric-label">тираж одной модели</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-value">0<small>%</small></span>
+              <span class="metric-label">допечаток после солд-аута</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. COLLECTION CATALOG — 8 ITEMS (3 TEES, 2 HOODIES, 2 SWEATSHIRTS, 1 LONGSLEEVE) -->
+    <section class="collection-section" id="collection" aria-labelledby="collectionHeading">
+      <div class="container">
+        <div class="collection-header reveal-up">
+          <div>
+            <p class="section-index">02 / КОЛЛЕКЦИЯ DROP 04</p>
+            <h2 id="collectionHeading" class="section-title">ВЕЩИ С ПРИНТАМИ</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Фильтр категорий одежды">
+            <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="all" data-cursor="magnetic">
+              Все <span class="pill-count">8</span>
+            </button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="tee" data-cursor="magnetic">
+              Футболки <span class="pill-count">3</span>
+            </button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="hoodie" data-cursor="magnetic">
+              Худи <span class="pill-count">2</span>
+            </button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="sweatshirt" data-cursor="magnetic">
+              Свитшоты <span class="pill-count">2</span>
+            </button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="longsleeve" data-cursor="magnetic">
+              Лонгсливы <span class="pill-count">1</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Product cards rendered dynamically from catalog data in script.js for crisp filtering & modals -->
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 04. SILKSCREEN CRAFT LAB — CHROMATIC TRANSITION TO OBSIDIAN + 3-LAYER PARALLAX -->
+    <section class="craft-section" id="craft" aria-labelledby="craftHeading">
+      <div class="craft-transition-top" aria-hidden="true"></div>
+
+      <div class="craft-bg-layer" data-parallax-speed="-0.14" aria-hidden="true">
+        <img
+          src="./assets/images/craft-silkscreen.jpg"
+          alt=""
+          width="1344"
+          height="756"
+          loading="lazy"
+          decoding="async"
+          class="craft-bg-img"
+        >
+        <div class="craft-bg-vignette"></div>
+      </div>
+
+      <!-- Horizontal scroll-driven ghost typography -->
+      <div class="craft-ghost-word" id="craftGhostWord" aria-hidden="true">
+        SILKSCREEN · HAND-PULLED · LIQUID DRIP ·
+      </div>
+
+      <div class="container craft-inner">
+        <div class="craft-header reveal-up">
+          <p class="section-index section-index--light">03 / МАСТЕРСКАЯ ПЕЧАТИ</p>
+          <h2 id="craftHeading" class="section-title section-title--light">
+            СЛОЙ ЗА СЛОЕМ.<br>ВРУЧНУЮ.
+          </h2>
+          <p class="craft-subtitle">
+            Никакой дешёвой плёнки и трескающихся наклеек. Только плотная трафаретная печать,
+            объёмная puff-краска и вытравные пигменты, которые врастают в волокно.
+          </p>
+        </div>
+
+        <div class="craft-steps">
+          <article class="craft-card reveal-up" style="--stagger: 0" data-parallax-speed="0.04">
+            <div class="craft-card-top">
+              <span class="mono-accent">01 / ТКАНЬ И КРОЙ</span>
+              <span class="reg-mark" aria-hidden="true">⊕</span>
+            </div>
+            <h3>Тяжёлый хлопок с варкой</h3>
+            <p>
+              Используем кулирку 320 г/м² для футболок и диагональный футер 480 г/м² для худи.
+              Каждое лекало проходит энзимную стирку (garment wash) — ткань мягкая, но держит
+              объёмный силуэт boxy oversize.
+            </p>
+          </article>
+
+          <article class="craft-card reveal-up" style="--stagger: 1" data-parallax-speed="0.09">
+            <div class="craft-card-top">
+              <span class="mono-accent">02 / ПРОТЯЖКА РАКЕЛЕМ</span>
+              <span class="reg-mark" aria-hidden="true">⊕</span>
+            </div>
+            <h3>2–3 слоя живой краски</h3>
+            <p>
+              Принты разделяются на цветовые матрицы и продавливаются вручную через мелкоячеистую
+              сетку. Для халфтонов и рельефа комбинируем водные, матовые и вспененные puff-составы.
+            </p>
+          </article>
+
+          <article class="craft-card reveal-up" style="--stagger: 2" data-parallax-speed="0.14">
+            <div class="craft-card-top">
+              <span class="mono-accent">03 / НОМЕР НА БИРКЕ</span>
+              <span class="reg-mark" aria-hidden="true">⊕</span>
+            </div>
+            <h3>Термофиксация и штамп</h3>
+            <p>
+              После запекания в туннельной печи при 170°C краска выдерживает десятки стирок,
+              а на внутреннюю вшивную бирку ставится ручной номер экземпляра из лимитированной партии.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="craft-transition-bottom" aria-hidden="true"></div>
+    </section>
+
+    <!-- 05. EDITORIAL LOOKBOOK & PRINT ZOOM STRIP -->
+    <section class="lookbook-section" id="lookbook" aria-labelledby="lookbookHeading">
+      <div class="container">
+        <div class="lookbook-header reveal-up">
+          <div>
+            <p class="section-index">04 / ЛУКБУК & ДЕТАЛИ</p>
+            <h2 id="lookbookHeading" class="section-title">В ДВИЖЕНИИ И ВБЛИЗИ</h2>
+          </div>
+          <p class="lookbook-note">
+            Кликни по любому кадру, чтобы раскрыть карточку вещи, технику принта и замеры.
+          </p>
+        </div>
+
+        <div class="lookbook-bento">
+          <figure class="lookbook-tile lookbook-tile--tall reveal-up" data-product-id="LD-04-H2" data-cursor="print" tabindex="0" role="button" aria-label="Открыть CONCRETE ECHO HOODIE">
+            <div class="lookbook-img-wrap">
+              <img src="./assets/images/product-hoodie-2.jpg" alt="CONCRETE ECHO HOODIE — вид со спины с принтом архитектурной лестницы" width="864" height="1152" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="lookbook-caption">
+              <span class="mono-label">LD-04-H2 · 480 GSM</span>
+              <strong>CONCRETE ECHO HOODIE</strong>
+              <span>На модели L · рост 184 см</span>
+            </figcaption>
+            <span class="lookbook-crosshair" aria-hidden="true">⊕</span>
+          </figure>
+
+          <figure class="lookbook-tile reveal-up" style="--stagger: 1" data-product-id="LD-04-T1" data-cursor="print" tabindex="0" role="button" aria-label="Открыть TOPO WAVE TEE">
+            <div class="lookbook-img-wrap">
+              <img src="./assets/images/product-tee-1.jpg" alt="TOPO WAVE TEE — спина, топографический принт вермилион и графит" width="864" height="1152" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="lookbook-caption">
+              <span class="mono-label">LD-04-T1 · 320 GSM</span>
+              <strong>TOPO WAVE TEE</strong>
+              <span>На модели L · рост 182 см</span>
+            </figcaption>
+            <span class="lookbook-crosshair" aria-hidden="true">⊕</span>
+          </figure>
+
+          <figure class="lookbook-tile reveal-up" style="--stagger: 2" data-product-id="LD-04-L1" data-cursor="print" tabindex="0" role="button" aria-label="Открыть SLEEVE GRID LONG">
+            <div class="lookbook-img-wrap">
+              <img src="./assets/images/product-longsleeve-1.jpg" alt="SLEEVE GRID LONG — лонгслив с геометрическим принтом по рукавам" width="864" height="1152" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="lookbook-caption">
+              <span class="mono-label">LD-04-L1 · 300 GSM</span>
+              <strong>SLEEVE GRID LONG</strong>
+              <span>На модели M · рост 180 см</span>
+            </figcaption>
+            <span class="lookbook-crosshair" aria-hidden="true">⊕</span>
+          </figure>
+
+          <figure class="lookbook-tile lookbook-tile--wide reveal-up" style="--stagger: 1" data-product-id="LD-04-S2" data-cursor="print" tabindex="0" role="button" aria-label="Открыть NOIR CONTOUR CREW">
+            <div class="lookbook-img-wrap">
+              <img src="./assets/images/product-sweatshirt-2.jpg" alt="NOIR CONTOUR CREW — тёмный свитшот с объёмным puff-принтом на груди" width="864" height="1152" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="lookbook-caption">
+              <span class="mono-label">LD-04-S2 · 420 GSM PUFF PRINT</span>
+              <strong>NOIR CONTOUR CREW</strong>
+              <span>Объёмный контур + метки совмещения · На модели L</span>
+            </figcaption>
+            <span class="lookbook-crosshair" aria-hidden="true">⊕</span>
+          </figure>
+        </div>
+
+        <div class="curtain-hem-cue" aria-hidden="true">
+          <span class="hem-line"></span>
+          <span class="mono-label">↓ ПОТЯНИ ВНИЗ — ВШИВНОЙ ЯРЛЫК LIQUID DRIP ↓</span>
+          <span class="hem-line"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 06. UNIQUE FOOTER — WOVEN GARMENT CARE LABEL (CURTAIN REVEAL) -->
+  <footer class="care-footer" id="care-footer" aria-label="Вшивной ярлык и контакты LIQUID DRIP">
+    <!-- Decorative stitched garment seam -->
+    <div class="care-stitch-bar" aria-hidden="true">
+      <div class="care-stitch-line"></div>
+      <span class="care-fold-tab">SEWN &amp; PRINTED IN SMALL BATCHES · BATCH #04-2026</span>
+    </div>
+
+    <div class="container care-footer-inner">
+      <div class="care-columns">
+        <!-- Column 1: Interactive Care Label Symbols -->
+        <div class="care-block">
+          <p class="mono-label care-block-title">ИНСТРУКЦИЯ ПО УХОДУ / CARE LABEL</p>
+          <p class="care-composition">100% HEAVY COMBED COTTON · MADE BY HAND</p>
+
+          <div class="care-symbols" role="group" aria-label="Символы ухода за одеждой">
+            <button type="button" class="care-symbol-btn is-active" data-care="30° — Стирать на изнанке при 30°C в деликатном режиме, чтобы краска жила годами." data-cursor="magnetic" aria-label="Стирка 30 градусов">
+              <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 13L7 27H29L32 13" />
+                <path d="M5.5 16.5C9 14.5 12 18.5 15.5 16.5C19 14.5 22 18.5 25.5 16.5C28 15 30 16.5 30.5 17" />
+                <text x="18" y="24.5" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none">30°</text>
+              </svg>
+            </button>
+
+            <button type="button" class="care-symbol-btn" data-care="БЕЗ ОТБЕЛИВАТЕЛЯ — Агрессивный хлор съедает глубину варки garment wash и пигмент." data-cursor="magnetic" aria-label="Не отбеливать">
+              <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M18 7L31 28H5L18 7Z" />
+                <path d="M9 11L27 29M27 11L9 29" />
+              </svg>
+            </button>
+
+            <button type="button" class="care-symbol-btn" data-care="ГЛАЖКА С ИЗНАНКИ — Не проводи горячим утюгом прямо по puff-принту, только с обратной стороны." data-cursor="magnetic" aria-label="Гладить с изнанки">
+              <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M8 25H30L28 17C27 14 23 13 18 13H12" />
+                <path d="M8 25C8 20 12 18 18 18H28.5" />
+                <circle cx="18" cy="21.5" r="1.4" fill="currentColor" stroke="none" />
+              </svg>
+            </button>
+
+            <button type="button" class="care-symbol-btn" data-care="СУШКА В ТЕНИ — Суши естественно на плечиках или горизонтально, без сушильной машины." data-cursor="magnetic" aria-label="Сушка без барабана">
+              <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="7" y="7" width="22" height="22" rx="1.5" />
+                <circle cx="18" cy="18" r="7" />
+                <path d="M8 8L28 28M28 8L8 28" />
+              </svg>
+            </button>
+
+            <button type="button" class="care-symbol-btn" data-care="РУЧНАЯ ШЕЛКОГРАФИЯ — Лёгкая уникальная фактура слоёв краски — фирменный знак малого тиража." data-cursor="magnetic" aria-label="Ручная печать">
+              <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="18" cy="18" r="9" />
+                <path d="M18 5V31M5 18H31" />
+              </svg>
+            </button>
+          </div>
+
+          <p class="care-readout" id="careReadout" aria-live="polite">
+            30° — Стирать на изнанке при 30°C в деликатном режиме, чтобы краска жила годами.
+          </p>
+        </div>
+
+        <!-- Column 2: Interactive Silkscreen Ink Switcher + Links -->
+        <div class="care-block">
+          <p class="mono-label care-block-title">СЛОЙ КРАСКИ САЙТА / INK PLATE</p>
+          <div class="ink-switcher" role="group" aria-label="Выбор цвета акцентной краски">
+            <button type="button" class="ink-swatch is-active" data-set-ink="vermilion" data-cursor="magnetic">
+              <span class="swatch-dot" style="background: #E84524"></span>
+              <span>VERMILION</span>
+            </button>
+            <button type="button" class="ink-swatch" data-set-ink="cobalt" data-cursor="magnetic">
+              <span class="swatch-dot" style="background: #3D74BA"></span>
+              <span>COBALT</span>
+            </button>
+            <button type="button" class="ink-swatch" data-set-ink="acid" data-cursor="magnetic">
+              <span class="swatch-dot" style="background: #B8E635"></span>
+              <span>ACID INK</span>
+            </button>
+          </div>
+
+          <div class="care-links-grid">
+            <a href="#collection" data-cursor="magnetic">Коллекция</a>
+            <a href="#craft" data-cursor="magnetic">Мастерская</a>
+            <a href="#lookbook" data-cursor="magnetic">Лукбук</a>
+            <button type="button" class="footer-text-btn" id="footerSizeBtn" data-cursor="magnetic">Таблица замеров</button>
+            <a href="https://t.me" target="_blank" rel="noopener noreferrer" data-cursor="magnetic">Telegram ↗</a>
+            <a href="https://vk.com" target="_blank" rel="noopener noreferrer" data-cursor="magnetic">VK ↗</a>
+          </div>
+        </div>
+
+        <!-- Column 3: Drop 05 Early Access Ticket -->
+        <div class="care-block care-block--drop">
+          <p class="mono-label care-block-title">РАННИЙ ДОСТУП К DROP 05</p>
+          <p class="care-drop-desc">
+            Оставь Telegram или почту — пришлём секретную ссылку за 24 часа до публичного релиза.
+          </p>
+          <form class="drop-form" id="dropForm" novalidate>
+            <label for="dropContact" class="sr-only">Email или @telegram</label>
+            <input
+              id="dropContact"
+              name="contact"
+              type="text"
+              placeholder="@telegram или email"
+              autocomplete="email"
+              required
+            >
+            <button type="submit" class="btn-primary magnetic" data-cursor="magnetic">
+              Записаться
+            </button>
+          </form>
+          <p class="drop-form-feedback" id="dropFeedback" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- Giant Interactive Silkscreen Wordmark (RGB/Ink Misregistration on cursor move) -->
+      <div class="care-wordmark-stage" id="wordmarkStage" aria-label="LIQUID DRIP">
+        <span class="wordmark-layer wordmark-layer--accent" aria-hidden="true">LIQUID DRIP</span>
+        <span class="wordmark-layer wordmark-layer--cobalt" aria-hidden="true">LIQUID DRIP</span>
+        <span class="wordmark-layer wordmark-layer--main">LIQUID DRIP</span>
+      </div>
+
+      <div class="care-bottom-bar">
+        <span class="mono-label">© 2026 LIQUID DRIP · PERSONAL PRINTWEAR MINI-BRAND</span>
+        <span class="mono-label">LOT № LD-04-2026 · ZERO RESTOCK</span>
+        <a href="#hero" class="back-to-top magnetic" data-cursor="magnetic">НАВЕРХ ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NATIVE MODAL: PRODUCT QUICK VIEW (light-dismiss closedby="any" + JS fallback) -->
+  <dialog class="modal-dialog modal-product" id="productDialog" closedby="any" aria-labelledby="productDialogTitle">
+    <div class="modal-shell">
+      <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть окно">✕</button>
+      <div class="modal-product-grid" id="productDialogBody"></div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE MODAL: SIZE GUIDE -->
+  <dialog class="modal-dialog modal-size" id="sizeDialog" closedby="any" aria-labelledby="sizeDialogTitle">
+    <div class="modal-shell modal-shell--padded">
+      <div class="modal-head">
+        <div>
+          <p class="mono-label">LEKALA / BOXY OVERSIZE</p>
+          <h2 id="sizeDialogTitle" class="modal-title">ТАБЛИЦА ЗАМЕРОВ (СМ)</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть таблицу замеров">✕</button>
+      </div>
+
+      <p class="modal-note">
+        Все силуэты <strong>LIQUID DRIP</strong> имеют свободный оверсайз-крой со спущенным плечом.
+        Для классической посадки бери свой размер; для максимального объёма — на размер больше.
+      </p>
+
+      <div class="size-table-wrap">
+        <table class="size-table">
+          <thead>
+            <tr>
+              <th>Силуэт / Размер</th>
+              <th>S (шир. / дл.)</th>
+              <th>M (шир. / дл.)</th>
+              <th>L (шир. / дл.)</th>
+              <th>XL (шир. / дл.)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Футболка 320 GSM</td>
+              <td>58 / 71</td>
+              <td>61 / 74</td>
+              <td>64 / 77</td>
+              <td>67 / 80</td>
+            </tr>
+            <tr>
+              <td>Худи 480 GSM</td>
+              <td>62 / 68</td>
+              <td>65 / 71</td>
+              <td>68 / 74</td>
+              <td>71 / 77</td>
+            </tr>
+            <tr>
+              <td>Свитшот 420 GSM</td>
+              <td>61 / 69</td>
+              <td>64 / 72</td>
+              <td>67 / 75</td>
+              <td>70 / 78</td>
+            </tr>
+            <tr>
+              <td>Лонгслив 300 GSM</td>
+              <td>59 / 72</td>
+              <td>62 / 75</td>
+              <td>65 / 78</td>
+              <td>68 / 81</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE MODAL: SHOPPING BAG / ORDER DRAWER -->
+  <dialog class="modal-dialog modal-drawer" id="bagDialog" closedby="any" aria-labelledby="bagDialogTitle">
+    <div class="drawer-shell">
+      <div class="modal-head">
+        <div>
+          <p class="mono-label">DROP 04 / ПРЕДЗАКАЗ</p>
+          <h2 id="bagDialogTitle" class="modal-title">ТВОЙ ЗАКАЗ</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть корзину">✕</button>
+      </div>
+
+      <div class="bag-items" id="bagItems"></div>
+
+      <div class="bag-footer" id="bagFooter">
+        <div class="bag-total-row">
+          <span class="mono-label">ИТОГО</span>
+          <strong class="bag-total-price" id="bagTotalPrice">0 ₽</strong>
+        </div>
+        <button type="button" class="btn-primary btn-full" id="checkoutBtn">
+          Оформить заявку на дроп
+        </button>
+        <p class="bag-checkout-msg" id="bagCheckoutMsg" aria-live="polite"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE MODAL: MOBILE NAV -->
+  <dialog class="modal-dialog modal-mobile-nav" id="mobileNavDialog" closedby="any" aria-labelledby="mobileNavTitle">
+    <div class="drawer-shell">
+      <div class="modal-head">
+        <h2 id="mobileNavTitle" class="modal-title">LIQUID DRIP</h2>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть меню">✕</button>
+      </div>
+      <nav class="mobile-nav-links" aria-label="Мобильная навигация">
+        <a href="#manifesto" data-mobile-link>01 / О дропе</a>
+        <a href="#collection" data-mobile-link>02 / Коллекция (8)</a>
+        <a href="#craft" data-mobile-link>03 / Мастерская</a>
+        <a href="#lookbook" data-mobile-link>04 / Лукбук</a>
+        <a href="#care-footer" data-mobile-link>05 / Вшивной ярлык</a>
+      </nav>
+    </div>
+  </dialog>
+
+  <!-- Live Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
